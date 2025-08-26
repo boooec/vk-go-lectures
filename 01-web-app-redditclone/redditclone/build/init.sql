@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS redditclone;
+USE redditclone;
+
+CREATE TABLE IF NOT EXISTS users (
+    id VARCHAR(36) PRIMARY KEY,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(60) NOT NULL
+);

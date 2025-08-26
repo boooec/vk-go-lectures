@@ -1,0 +1,41 @@
+version: '3'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: "build/Dockerfile"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+      - mongodb
+      - mysql
+    environment:
+      MYSQL_URI: "root:123123123@tcp(mysql:3306)/redditclone"
+      MONGO_URI: "mongodb://mongodb:27017"
+      REDIS_ADDR: "redis:6379"
+
+  redis:
+    image: "redis:latest"
+    ports:
+      - "6379:6379"
+
+  mongodb:
+    image: "mongo:latest"
+    ports:
+      - "27017:27017"
+
+  mysql:
+    image: "mysql:latest"
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "123123123"
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - ./build:/docker-entrypoint-initdb.d
+      # - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
